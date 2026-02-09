@@ -1,0 +1,145 @@
+game.StarterGui:SetCore("SendNotification", {
+    Title = "ScriptFictionX";
+    Text = "Loading script... 🇧🇩";
+    Duration = 3;
+})
+
+local library = loadstring(game:HttpGet("https://raw.githubusercontent.com/liebertsx/Tora-Library/main/src/librarynew",true))()
+
+local tab = library:CreateWindow("Draw A Raft & Set A Sail")
+
+local folder = tab:AddFolder("Main")
+
+folder:AddButton({
+	text = "+1 WIN",
+	flag = "button",
+	callback = function()
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(9265, 8, -53)
+	print("hello world")
+end
+})
+
+folder:AddToggle({
+	text = "Loop Money",
+	flag = "loop_tp",
+	callback = function(v)
+		if v then
+			-- Toggle is ON - Start looping
+			_G.LoopTP = true
+			while _G.LoopTP do
+				wait(1)
+				game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(9216, 8, -49)
+			end
+		else
+			-- Toggle is OFF - Stop looping
+			_G.LoopTP = false
+		end
+	end
+})
+
+folder:AddToggle({
+	text = "Auto Roll Jungle",
+	flag = "jungle_toggle",
+	callback = function(v)
+		if v then
+			_G.AutoJungle = true
+			while _G.AutoJungle do
+				wait(0.1)
+				local args = {
+					"Jungle"
+				}
+				game:GetService("ReplicatedStorage"):WaitForChild("RollSeaPal"):InvokeServer(unpack(args))
+			end
+		else
+			_G.AutoJungle = false
+		end
+	end
+})
+
+
+folder:AddToggle({
+	text = "Auto Roll Tundra",
+	flag = "tundra_toggle",
+	callback = function(v)
+		if v then
+			_G.AutoTundra = true
+			while _G.AutoTundra do
+				wait(0.1)
+				local args = {
+					"Tundra"
+				}
+				game:GetService("ReplicatedStorage"):WaitForChild("RollSeaPal"):InvokeServer(unpack(args))
+			end
+		else
+			_G.AutoTundra = false
+		end
+	end
+})
+
+
+folder:AddToggle({
+	text = "Auto Roll Swamp",
+	flag = "swamp_toggle",
+	callback = function(v)
+		if v then
+			_G.AutoSwamp = true
+			while _G.AutoSwamp do
+				wait(0.1)
+				local args = {
+					"Swamp"
+				}
+				game:GetService("ReplicatedStorage"):WaitForChild("RollSeaPal"):InvokeServer(unpack(args))
+			end
+		else
+			_G.AutoSwamp = false
+		end
+	end
+})
+
+
+folder:AddToggle({
+	text = "Auto Roll Crystal Cove",
+	flag = "crystal_toggle",
+	callback = function(v)
+		if v then
+			_G.AutoCrystal = true
+			while _G.AutoCrystal do
+				wait(0.1)
+				local args = {
+					"Crystal Cove"
+				}
+				game:GetService("ReplicatedStorage"):WaitForChild("RollSeaPal"):InvokeServer(unpack(args))
+			end
+		else
+			_G.AutoCrystal = false
+		end
+	end
+})
+
+
+folder:AddToggle({
+	text = "Auto Roll EndZone",
+	flag = "endzone_toggle",
+	callback = function(v)
+		if v then
+			_G.AutoEndZone = true
+			while _G.AutoEndZone do
+				wait(0.1)
+				local args = {
+					"EndZone"
+				}
+				game:GetService("ReplicatedStorage"):WaitForChild("RollSeaPal"):InvokeServer(unpack(args))
+			end
+		else
+			_G.AutoEndZone = false
+		end
+	end
+})
+
+
+folder:AddLabel({
+	text = "Credit: ScriptFictionX🇧🇩",
+	type = "label"
+	})
+
+library:Init()
